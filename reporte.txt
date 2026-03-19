@@ -1,0 +1,161 @@
+REPORTE PASO A PASO - INTERPRETACIONES GEOMÉTRICAS
+
+EJERCICIO 1: 11 Alumnos, 4 Materias
+
+Matriz X:
+  Algebra II Matematica IV Introduccion a la Economia Probabilidad II
+A          1            -1                         -1               1
+B          1             0                         -1               0
+C          1             0                         -1               1
+D          1            -1                         -1               1
+E          0             0                         -1               1
+F          1             0                          0               0
+G          1             0                         -1               1
+H          1             0                         -1               1
+I          1             1                         -1               1
+J          1            -1                          0               0
+K          1             0                          0               1
+
+Matriz X^T X:
+                           Algebra II Matematica IV Introduccion a la Economia
+Algebra II                         10            -2                         -7
+Matematica IV                      -2             4                          1
+Introduccion a la Economia         -7             1                          8
+Probabilidad II                     7            -1                         -7
+                           Probabilidad II
+Algebra II                               7
+Matematica IV                           -1
+Introduccion a la Economia              -7
+Probabilidad II                          8
+
+Autovalores:
+[1] 23  4  2  1
+
+Autovectores:
+      [,1]  [,2]  [,3] [,4]
+[1,]  0.61 -0.23  0.76 0.00
+[2,] -0.12  0.92  0.38 0.00
+[3,] -0.55 -0.23  0.38 0.71
+[4,]  0.55  0.23 -0.38 0.71
+
+Primer autovector v1:
+[1]  0.61 -0.12 -0.55  0.55
+
+Componentes de proyección 1D:
+  Alumno   Y1
+A      A 1.83
+B      B 1.16
+C      C 1.71
+D      D 1.83
+E      E 1.10
+F      F 0.61
+G      G 1.71
+H      H 1.71
+I      I 1.59
+J      J 0.73
+K      K 1.16
+
+Proyecciones 2D:
+  Alumno Comp1 Comp2
+A      A  1.83 -0.69
+B      B  1.16  0.00
+C      C  1.71  0.23
+D      D  1.83 -0.69
+E      E  1.10  0.46
+F      F  0.61 -0.23
+G      G  1.71  0.23
+H      H  1.71  0.23
+I      I  1.59  1.15
+J      J  0.73 -1.15
+K      K  1.16  0.00
+
+Interpretación: El subespacio 1D minimiza distancias, clasificando por preferencias. El 2D captura más varianza.
+
+EJERCICIO 2: Notas en 3 Materias
+
+Matriz de Notas:
+  Matematica I Estadistica I Computacion I
+A           10            12            14
+B           12            14            15
+C            6            10            12
+D            6             8            10
+E            8            10            12
+F            7             5            10
+G           12            10            12
+H           11            14            16
+I           13            18            19
+J            5             9            10
+
+Medias:
+ Matematica I Estadistica I Computacion I 
+            9            11            13 
+
+Matriz Centrada:
+  Matematica I Estadistica I Computacion I
+A            1             1             1
+B            3             3             2
+C           -3            -1            -1
+D           -3            -3            -3
+E           -1            -1            -1
+F           -2            -6            -3
+G            3            -1            -1
+H            2             3             3
+I            4             7             6
+J           -4            -2            -3
+
+Interpretación: La centrada facilita ver variabilidades relativas.
+
+EJERCICIO 3: SVD Ejemplo
+
+Matriz X:
+     [,1] [,2]
+[1,]    1    2
+[2,]    0    2
+[3,]   -1    1
+
+X^T X:
+     [,1] [,2]
+[1,]    2    1
+[2,]    1    9
+
+Autovalores:
+[1] 9.14 1.86
+
+Matriz V:
+     [,1]  [,2]
+[1,] 0.14 -0.99
+[2,] 0.99  0.14
+
+Matriz D:
+     [,1] [,2]
+[1,] 3.02 0.00
+[2,] 0.00 1.36
+
+Matriz U:
+     [,1]  [,2]
+[1,] 0.70 -0.52
+[2,] 0.66  0.21
+[3,] 0.28  0.83
+
+Norma de Frobenius:
+[1] 3.32
+
+Bondad q=1:
+[1] 83.09
+
+Bondad q=2:
+[1] 100
+
+X tilde q=1:
+     [,1] [,2]
+[1,] 0.30 2.10
+[2,] 0.28 1.98
+[3,] 0.12 0.84
+
+X tilde q=2:
+     [,1] [,2]
+[1,]    1 1.99
+[2,]    0 2.01
+[3,]   -1 1.00
+
+Interpretación: SVD descompone X, bondad indica varianza explicada.

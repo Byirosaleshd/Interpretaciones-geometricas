@@ -1,0 +1,234 @@
+---
+title: "Interpretaciones Geométricas - Álgebra Lineal II"
+author: "Generado automáticamente"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Ejercicio 1: 11 Alumnos, 4 Materias
+
+## Datos
+```{r}
+X <- matrix(c(
+  1,-1,-1,1,
+  1,0,-1,0,
+  1,0,-1,1,
+  1,-1,-1,1,
+  0,0,-1,1,
+  1,0,0,0,
+  1,0,-1,1,
+  1,0,-1,1,
+  1,1,-1,1,
+  1,-1,0,0,
+  1,0,0,1
+), nrow = 11, byrow = TRUE)
+colnames(X) <- c("Algebra II", "Matematica IV", "Introduccion a la Economia", "Probabilidad II")
+rownames(X) <- LETTERS[1:11]
+X
+```
+
+## Matriz X^T X
+```{r}
+XtX <- round(t(X) %*% X, 2)
+XtX
+```
+
+## Autovalores y Autovectores
+```{r}
+eig <- eigen(XtX)
+autovalores <- round(eig$values, 2)
+autovectores <- round(eig$vectors, 2)
+autovalores
+autovectores
+```
+
+## Subespacio Unidimensional (Recta L_v1)
+El primer autovector v1:
+```{r}
+v1 <- round(autovectores[, 1], 2)
+v1
+```
+
+Componentes de proyección:
+```{r}
+Y1 <- round(X %*% v1, 2)
+data.frame(Alumno = rownames(X), Y1 = Y1)
+```
+
+## Subespacio Bidimensional (Plano)
+Proyecciones en el plano:
+```{r}
+Y12 <- round(X %*% autovectores[, 1:2], 2)
+data.frame(Alumno = rownames(X), Comp1 = Y12[,1], Comp2 = Y12[,2])
+```
+
+## Interpretación
+El subespacio unidimensional minimiza las distancias cuadráticas, clasificando alumnos por preferencias. El bidimensional captura más información, permitiendo visualización en 2D.
+
+# Ejercicio 2: Notas en 3 Materias
+
+## Datos
+```{r}
+X_notas <- matrix(c(
+  10,12,14,
+  12,14,15,
+  6,10,12,
+  6,8,10,
+  8,10,12,
+  7,5,10,
+  12,10,12,
+  11,14,16,
+  13,18,19,
+  5,9,10
+), nrow = 10, byrow = TRUE)
+colnames(X_notas) <- c("Matematica I", "Estadistica I", "Computacion I")
+rownames(X_notas) <- LETTERS[1:10]
+X_notas
+```
+
+## Medias y Matriz Centrada
+```{r}
+medias <- round(colMeans(X_notas), 2)
+medias
+X_centrada <- round(X_notas - matrix(medias, nrow = 10, ncol = 3, byrow = TRUE), 2)
+X_centrada
+```
+
+## Interpretación
+La centrada facilita ver variabilidades relativas, con origen en el centro de masa.
+
+# Ejercicio 3: SVD Ejemplo
+
+## Datos
+```{r}
+X_svd <- matrix(c(1, 2,
+                  0, 2,
+                  -1, 1), nrow = 3, byrow = TRUE)
+X_svd
+```
+
+## X^T X y SVD
+```{r}
+XtX_svd <- round(t(X_svd) %*% X_svd, 2)
+XtX_svd
+eig_svd <- eigen(XtX_svd)
+lambda <- round(eig_svd$values, 2)
+V <- round(eig_svd$vectors, 2)
+D <- round(diag(sqrt(lambda)), 2)
+U <- round(X_svd %*% V %*% solve(D), 2)
+norma_F <- round(sqrt(sum(lambda)), 2)
+bondad_q1 <- round(sum(lambda[1]) / sum(lambda) * 100, 2)
+bondad_q2 <- round(sum(lambda[1:2]) / sum(lambda) * 100, 2)
+X_tilde1 <- round(U[,1] %*% t(V[,1]) * sqrt(lambda[1]), 2)
+X_tilde2 <- round(U %*% D %*% t(V), 2)
+
+lambda
+V
+D
+U
+```
+
+Norma de Frobenius: `r norma_F`
+
+Bondad q=1: `r bondad_q1`%
+
+Bondad q=2: `r bondad_q2`%
+
+```{r}
+X_tilde1
+X_tilde2
+```
+
+## Interpretación
+SVD descompone X, con bondad indicando porcentaje de varianza explicada.
+
+Componentes de proyección:
+```{r}
+Y1 <- round(X %*% v1, 2)
+data.frame(Alumno = rownames(X), Y1 = Y1)
+```
+
+## Subespacio Bidimensional (Plano)
+Proyecciones en el plano:
+```{r}
+Y12 <- round(X %*% autovectores[, 1:2], 2)
+data.frame(Alumno = rownames(X), Comp1 = Y12[,1], Comp2 = Y12[,2])
+```
+
+## Interpretación
+El subespacio unidimensional minimiza las distancias cuadráticas, clasificando alumnos por preferencias. El bidimensional captura más información, permitiendo visualización en 2D.
+
+# Ejercicio 2: Notas en 3 Materias
+
+## Datos
+```{r}
+X_notas <- matrix(c(
+  10,12,14,
+  12,14,15,
+  6,10,12,
+  6,8,10,
+  8,10,12,
+  7,5,10,
+  12,10,12,
+  11,14,16,
+  13,18,19,
+  5,9,10
+), nrow = 10, byrow = TRUE)
+colnames(X_notas) <- c("Matematica I", "Estadistica I", "Computacion I")
+rownames(X_notas) <- LETTERS[1:10]
+X_notas
+```
+
+## Medias y Matriz Centrada
+```{r}
+medias <- round(colMeans(X_notas), 2)
+medias
+X_centrada <- round(X_notas - matrix(medias, nrow = 10, ncol = 3, byrow = TRUE), 2)
+X_centrada
+```
+
+## Interpretación
+La centrada facilita ver variabilidades relativas, con origen en el centro de masa.
+
+# Ejercicio 3: SVD Ejemplo
+
+## Datos
+```{r}
+X_svd <- matrix(c(1, 2,
+                  0, 2,
+                  -1, 1), nrow = 3, byrow = TRUE)
+X_svd
+```
+
+## X^T X y SVD
+```{r}
+XtX_svd <- round(t(X_svd) %*% X_svd, 2)
+eig_svd <- eigen(XtX_svd)
+lambda <- round(eig_svd$values, 2)
+V <- round(eig_svd$vectors, 2)
+D <- round(diag(sqrt(lambda)), 2)
+U <- round(X_svd %*% V %*% solve(D), 2)
+norma_F <- round(sqrt(sum(lambda)), 2)
+bondad_q1 <- round(sum(lambda[1]) / sum(lambda) * 100, 2)
+bondad_q2 <- round(sum(lambda[1:2]) / sum(lambda) * 100, 2)
+X_tilde1 <- round(U[,1] %*% t(V[,1]) * sqrt(lambda[1]), 2)
+X_tilde2 <- round(U %*% D %*% t(V), 2)
+
+XtX_svd
+lambda
+V
+D
+U
+norma_F
+bondad_q1
+bondad_q2
+X_tilde1
+X_tilde2
+```
+
+## Interpretación
+SVD descompone X, con bondad indicando porcentaje de varianza explicada.

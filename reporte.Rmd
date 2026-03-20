@@ -101,57 +101,6 @@ X_centrada
 ## Interpretación
 La centrada facilita ver variabilidades relativas, con origen en el centro de masa.
 
-# Ejercicio 3: SVD Ejemplo
-
-## Datos
-```{r}
-X_svd <- matrix(c(1, 2,
-                  0, 2,
-                  -1, 1), nrow = 3, byrow = TRUE)
-X_svd
-```
-
-## X^T X y SVD
-```{r}
-XtX_svd <- round(t(X_svd) %*% X_svd, 2)
-XtX_svd
-eig_svd <- eigen(XtX_svd)
-lambda <- round(eig_svd$values, 2)
-V <- round(eig_svd$vectors, 2)
-D <- round(diag(sqrt(lambda)), 2)
-U <- round(X_svd %*% V %*% solve(D), 2)
-norma_F <- round(sqrt(sum(lambda)), 2)
-bondad_q1 <- round(sum(lambda[1]) / sum(lambda) * 100, 2)
-bondad_q2 <- round(sum(lambda[1:2]) / sum(lambda) * 100, 2)
-X_tilde1 <- round(U[,1] %*% t(V[,1]) * sqrt(lambda[1]), 2)
-X_tilde2 <- round(U %*% D %*% t(V), 2)
-
-lambda
-V
-D
-U
-```
-
-Norma de Frobenius: `r norma_F`
-
-Bondad q=1: `r bondad_q1`%
-
-Bondad q=2: `r bondad_q2`%
-
-```{r}
-X_tilde1
-X_tilde2
-```
-
-## Interpretación
-SVD descompone X, con bondad indicando porcentaje de varianza explicada.
-
-Componentes de proyección:
-```{r}
-Y1 <- round(X %*% v1, 2)
-data.frame(Alumno = rownames(X), Y1 = Y1)
-```
-
 ## Subespacio Bidimensional (Plano)
 Proyecciones en el plano:
 ```{r}
@@ -193,42 +142,3 @@ X_centrada
 
 ## Interpretación
 La centrada facilita ver variabilidades relativas, con origen en el centro de masa.
-
-# Ejercicio 3: SVD Ejemplo
-
-## Datos
-```{r}
-X_svd <- matrix(c(1, 2,
-                  0, 2,
-                  -1, 1), nrow = 3, byrow = TRUE)
-X_svd
-```
-
-## X^T X y SVD
-```{r}
-XtX_svd <- round(t(X_svd) %*% X_svd, 2)
-eig_svd <- eigen(XtX_svd)
-lambda <- round(eig_svd$values, 2)
-V <- round(eig_svd$vectors, 2)
-D <- round(diag(sqrt(lambda)), 2)
-U <- round(X_svd %*% V %*% solve(D), 2)
-norma_F <- round(sqrt(sum(lambda)), 2)
-bondad_q1 <- round(sum(lambda[1]) / sum(lambda) * 100, 2)
-bondad_q2 <- round(sum(lambda[1:2]) / sum(lambda) * 100, 2)
-X_tilde1 <- round(U[,1] %*% t(V[,1]) * sqrt(lambda[1]), 2)
-X_tilde2 <- round(U %*% D %*% t(V), 2)
-
-XtX_svd
-lambda
-V
-D
-U
-norma_F
-bondad_q1
-bondad_q2
-X_tilde1
-X_tilde2
-```
-
-## Interpretación
-SVD descompone X, con bondad indicando porcentaje de varianza explicada.

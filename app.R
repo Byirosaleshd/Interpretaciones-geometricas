@@ -61,22 +61,6 @@ rownames(X_notas) <- LETTERS[1:10]
 medias <- round(colMeans(X_notas), 2)
 X_centrada <- round(X_notas - matrix(medias, nrow = 10, ncol = 3, byrow = TRUE), 2)
 
-# Datos para Ejercicio 3
-X_svd <- matrix(c(1, 2,
-                  0, 2,
-                  -1, 1), nrow = 3, byrow = TRUE)
-XtX_svd <- round(t(X_svd) %*% X_svd, 2)
-eig_svd <- eigen(XtX_svd)
-lambda <- round(eig_svd$values, 2)
-V <- round(eig_svd$vectors, 2)
-D <- round(diag(sqrt(lambda)), 2)
-U <- round(X_svd %*% V %*% solve(D), 2)
-norma_F <- round(sqrt(sum(lambda)), 2)
-bondad_q1 <- round(sum(lambda[1]) / sum(lambda) * 100, 2)
-bondad_q2 <- round(sum(lambda[1:2]) / sum(lambda) * 100, 2)
-X_tilde1 <- round(U[,1] %*% t(V[,1]) * sqrt(lambda[1]), 2)
-X_tilde2 <- round(U %*% D %*% t(V), 2)
-
 # UI
 ui <- fluidPage(
   theme = shinytheme("cerulean"),
@@ -161,43 +145,9 @@ ui <- fluidPage(
              plotOutput("plot_3d_centrado_static", height = "500px"),
              h4("Comparación de Representaciones Gráficas"),
              p("La representación original muestra los puntos en el espacio absoluto, con el punto medio en las medias aritméticas (rojo en interactivo). La centrada traslada el origen al centro de masa, facilitando ver variabilidades relativas y relaciones entre variables sin sesgo de medias. Los puntos centrados revelan mejor clusters o patrones, como alumnos con notas altas/bajas consistentes.")
-    ),
-    tabPanel("Ejercicio 3: SVD Ejemplo",
-             fluidRow(
-               column(4,
-                      h3("Matriz X"),
-                      DTOutput("x_svd_table"),
-                      h3("X^T X"),
-                      DTOutput("xtx_svd_table")
-               ),
-               column(4,
-                      h3("Autovalores"),
-                      verbatimTextOutput("lambda"),
-                      h3("Matriz V"),
-                      DTOutput("v_table"),
-                      h3("Matriz D"),
-                      DTOutput("d_table")
-               ),
-               column(4,
-                      h3("Matriz U"),
-                      DTOutput("u_table"),
-                      h3("Norma de Frobenius"),
-                      verbatimTextOutput("norma_f"),
-                      h3("Bondad q=1"),
-                      verbatimTextOutput("bondad1"),
-                      h3("Bondad q=2"),
-                      verbatimTextOutput("bondad2")
-               )
-             ),
-             h3("X̃ q=1"),
-             DTOutput("xtilde1_table"),
-             h3("X̃ q=2"),
-             DTOutput("xtilde2_table"),
-             h4("Interpretación de los Resultados"),
-             p("La descomposición SVD factoriza X en U D V^T, donde D contiene las raíces cuadradas de los autovalores de X^T X. La norma de Frobenius es la raíz cuadrada de la suma de cuadrados de todos los elementos. La bondad para q=1 es (λ1 / suma λ) * 100 ≈ 83.09%, indicando que el rango 1 explica ~83% de la varianza. Para q=2, 100% ya que es el rango completo. Las matrices X̃ son aproximaciones de bajo rango, útiles para reducción dimensional.")
     )
+   )
   )
-)
 
 # Server
 server <- function(input, output) {
@@ -250,19 +200,6 @@ server <- function(input, output) {
     scatterplot3d(X_centrada, pch = 19, color = "green", main = "Puntos Fila Centrados en R3 - Estático",
                   xlab = "Matematica I (centrada)", ylab = "Estadistica I (centrada)", zlab = "Computacion I (centrada)")
   })
-
-  # Ejercicio 3
-  output$x_svd_table <- renderDT({ datatable(X_svd, options = list(dom = 'tp')) })
-  output$xtx_svd_table <- renderDT({ datatable(XtX_svd, options = list(dom = 'tp')) })
-  output$lambda <- renderPrint({ lambda })
-  output$v_table <- renderDT({ datatable(V, options = list(dom = 'tp')) })
-  output$d_table <- renderDT({ datatable(D, options = list(dom = 'tp')) })
-  output$u_table <- renderDT({ datatable(U, options = list(dom = 'tp')) })
-  output$norma_f <- renderPrint({ norma_F })
-  output$bondad1 <- renderPrint({ bondad_q1 })
-  output$bondad2 <- renderPrint({ bondad_q2 })
-  output$xtilde1_table <- renderDT({ datatable(X_tilde1, options = list(dom = 'tp')) })
-  output$xtilde2_table <- renderDT({ datatable(X_tilde2, options = list(dom = 'tp')) })
 }
 
 # Run the app

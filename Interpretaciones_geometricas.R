@@ -1,11 +1,7 @@
-# ============================================
-# SCRIPT COMPLETO - ALGEBRA LINEAL II
 # Subespacios de mejor ajuste y representaciones
-# ============================================
 
-# ----------------------------
+
 # EJERCICIO 1: 11 ALUMNOS, 4 MATERIAS
-# ----------------------------
 
 # Matriz de apreciaciones de dificultad
 X <- matrix(c(
@@ -63,9 +59,8 @@ plot(Y12_df$Comp1, Y12_df$Comp2,
 text(Y12_df$Comp1, Y12_df$Comp2, labels = Y12_df$Alumno, pos = 3)
 
 
-# ----------------------------
+
 # EJERCICIO 2: NOTAS EN 3 MATERIAS
-# ----------------------------
 
 if(!require("scatterplot3d")) install.packages("scatterplot3d", repos='https://cran.rstudio.com/')
 library(scatterplot3d)
@@ -119,78 +114,3 @@ scatterplot3d(X_centrada,
 
 # c) Comparación: En la representación original, los puntos están alrededor de las medias,
 # en la centrada, el origen es el centro de masa, facilitando ver variabilidades.
-
-
-# ----------------------------
-# EJERCICIO 3: DESCOMPOSICIÓN EN VALORES SINGULARES - EJEMPLO
-# ----------------------------
-
-# Matriz del ejemplo
-X_svd <- matrix(c(1, 2,
-                  0, 2,
-                  -1, 1), nrow = 3, byrow = TRUE)
-
-# XtX
-XtX_svd <- t(X_svd) %*% X_svd
-XtX_svd
-
-# Autovalores y autovectores de XtX
-eig_svd <- eigen(XtX_svd)
-lambda <- eig_svd$values
-V <- eig_svd$vectors
-
-lambda
-V
-
-# D = diag(sqrt(lambda))
-D <- diag(sqrt(lambda))
-D
-
-# U = X %*% V %*% solve(D)
-U <- X_svd %*% V %*% solve(D)
-U
-
-# Verificación: X ≈ U %*% D %*% t(V)
-X_approx <- U %*% D %*% t(V)
-X_approx
-X_svd
-
-# Norma de Frobenius
-norma_F <- sqrt(sum(lambda))
-norma_F
-
-# Bondad de aproximación para q=1
-bondad_q1 <- sum(lambda[1]) / sum(lambda) * 100
-bondad_q1
-
-# Para q=2
-bondad_q2 <- sum(lambda[1:2]) / sum(lambda) * 100
-bondad_q2
-
-# Matrices aproximadas
-# Para q=1
-X_tilde1 <- U[,1] %*% t(V[,1]) * sqrt(lambda[1])
-X_tilde1
-
-# Para q=2
-X_tilde2 <- U %*% D %*% t(V)
-X_tilde2
-
-# La aproximación de rango 1 es mejor ya que explica más varianza (bondad_q1 > bondad_q2? Wait, no, q2 explica más)
-# Wait, bondad_q2 should be higher.
-# In the PDF, it says for each, but since q=2 is full rank, bondad=100.
-# But the question is which is more adequate, probably q=1 if sufficient.
-
-# Nota: Para q=1, bondad ≈ 83.5%, para q=2=100%. Depende del criterio, pero si se quiere reducción, q=1 explica 83.5%.
-
-# b) Matriz centrada
-Xc <- scale(X_notas, center = TRUE, scale = FALSE)
-
-scatterplot3d(Xc,
-              pch = 19,
-              color = "darkgreen",
-              main = "Datos centrados en R3",
-              xlab = "MatI centrada",
-              ylab = "EstI centrada",
-              zlab = "CompI centrada")
-

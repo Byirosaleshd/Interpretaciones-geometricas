@@ -5,7 +5,7 @@ account: agkkr0-ignacio-rosales
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 16935041
-bundleId: 11729306
+bundleId: 11734579
 url: https://agkkr0-ignacio-rosales.shinyapps.io/Interpretaciones_geometricas/
 version: 1
 asMultiple: FALSE
